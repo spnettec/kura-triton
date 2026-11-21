@@ -98,12 +98,9 @@ public final class RemoteProbe implements BundleActivator {
             await(() -> active(scr, triton, pid), "Real SCR ACTIVE configuration");
             result.put("createdPid", pid);
             result.put("activeConfiguration", true);
-            result.put("privilegedExecutor", field(engine, "commandExecutorService").getClass().getName());
-            result.put("cryptoService", field(engine, "cryptoService").getClass().getName());
-            require(result.get("privilegedExecutor").equals("org.eclipse.kura.core.linux.executor.privileged.PrivilegedExecutorServiceImpl"),
-                    "Production executor binding; remote mode issues no command");
-            require(FrameworkUtil.getBundle(field(engine, "cryptoService").getClass()).getSymbolicName()
-                    .equals("org.eclipse.kura.core.crypto"), "Production crypto binding");
+            var description = scr.getComponentDescriptionDTO(triton, FACTORY);
+            require(description != null && description.references.length == 0, "Remote service has no local manager dependencies");
+            result.put("remoteServiceReferences", description.references.length);
             Object first = field(engine, "grpcChannel");
             require(first != null && !channelState(first, "isShutdown"), "Actual gRPC channel construction");
             result.put("channelImplementation", first.getClass().getName());
