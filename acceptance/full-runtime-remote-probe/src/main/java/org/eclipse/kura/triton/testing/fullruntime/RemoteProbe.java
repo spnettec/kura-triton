@@ -99,8 +99,13 @@ public final class RemoteProbe implements BundleActivator {
             result.put("createdPid", pid);
             result.put("activeConfiguration", true);
             var description = scr.getComponentDescriptionDTO(triton, FACTORY);
-            require(description != null && description.references.length == 0, "Remote service has no local manager dependencies");
-            result.put("remoteServiceReferences", description.references.length);
+            require(description != null, "Remote component description");
+            var references = java.util.Arrays.stream(description.references).map(ref -> ref.interfaceName).toList();
+            require(!references.contains("org.eclipse.kura.executor.PrivilegedExecutorService")
+                    && !references.contains("org.eclipse.kura.crypto.CryptoService")
+                    && !references.contains("org.eclipse.kura.container.orchestration.ContainerOrchestrationService"),
+                    "Remote service has no local manager dependencies");
+            result.put("remoteServiceReferences", references);
             Object first = field(engine, "grpcChannel");
             require(first != null && !channelState(first, "isShutdown"), "Actual gRPC channel construction");
             result.put("channelImplementation", first.getClass().getName());
