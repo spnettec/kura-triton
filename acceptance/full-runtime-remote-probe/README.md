@@ -5,12 +5,12 @@ bundle and this observer to an existing complete Mac application, using a new ow
 configuration directory/profile and random HTTP ports. It never resets a personal
 profile or rebuilds the source runtime. No source bundle is overlaid or patched.
 
-The actual ConfigurationService creates a remote factory configuration. Actual SCR,
-host SystemService, CryptoService and PrivilegedExecutorService are required;
-the remote implementation issues no commands. The helper verifies service arrival,
+The actual ConfigurationService creates a remote factory configuration. The observer uses the actual SCR and
+host SystemService. It checks that the remote component declares no local
+command, cryptography or container dependencies. The helper verifies service arrival,
 gRPC transport construction, absent-server readiness returning false, configuration
 changes, replaced/invalid/deleted channel termination, and cleanup. Reflection only
-observes the private production channels and bound references. No fake gRPC stub,
+observes the private production channels. No fake gRPC stub,
 executor, crypto or SystemService is registered.
 
 Invalid native configurations also exercise real factory/SCR arrival and deletion,
