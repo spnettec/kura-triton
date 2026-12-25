@@ -403,6 +403,7 @@
                                     <version>1.71.0</version>
                                     <outputDirectory>${project.build.outputDirectory}/lib</outputDirectory>
                                     <destFileName>grpc-api.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>io.grpc</groupId>
@@ -410,6 +411,7 @@
                                     <version>1.71.0</version>
                                     <outputDirectory>${project.build.outputDirectory}/lib</outputDirectory>
                                     <destFileName>grpc-context.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>io.grpc</groupId>
@@ -417,6 +419,7 @@
                                     <version>1.71.0</version>
                                     <outputDirectory>${project.build.outputDirectory}/lib</outputDirectory>
                                     <destFileName>grpc-core.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>io.grpc</groupId>
@@ -424,6 +427,7 @@
                                     <version>1.71.0</version>
                                     <outputDirectory>${project.build.outputDirectory}/lib</outputDirectory>
                                     <destFileName>grpc-netty-shaded.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>io.grpc</groupId>
@@ -431,6 +435,7 @@
                                     <version>1.71.0</version>
                                     <outputDirectory>${project.build.outputDirectory}/lib</outputDirectory>
                                     <destFileName>grpc-protobuf.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>io.grpc</groupId>
@@ -438,6 +443,7 @@
                                     <version>1.71.0</version>
                                     <outputDirectory>${project.build.outputDirectory}/lib</outputDirectory>
                                     <destFileName>grpc-protobuf-lite.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>io.grpc</groupId>
@@ -445,6 +451,7 @@
                                     <version>1.71.0</version>
                                     <outputDirectory>${project.build.outputDirectory}/lib</outputDirectory>
                                     <destFileName>grpc-stub.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>io.perfmark</groupId>
@@ -452,6 +459,7 @@
                                     <version>0.26.0</version>
                                     <outputDirectory>${project.build.outputDirectory}/lib</outputDirectory>
                                     <destFileName>perfmark-api.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>com.google.protobuf</groupId>
@@ -459,6 +467,7 @@
                                     <version>4.30.2</version>
                                     <outputDirectory>${project.build.outputDirectory}/lib</outputDirectory>
                                     <destFileName>protobuf-java-util.jar</destFileName>
+                                    <overWrite>true</overWrite>
                                 </artifactItem>
                             </artifactItems>
                         </configuration>
